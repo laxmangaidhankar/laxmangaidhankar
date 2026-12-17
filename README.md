@@ -1,163 +1,153 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0d1117,100:00ff9c&height=170&section=header&text=LAXMAN%20GAIDHANKAR&fontSize=40&fontColor=00ff9c&animation=fadeIn&fontAlignY=38&desc=the%20server%20should%20never%20see%20your%20data&descSize=15&descAlignY=60&descColor=c9d1d9" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a1220,55:123f57,100:1f7a99&height=220&section=header&text=Laxman%20Gaidhankar&fontSize=58&fontColor=ffffff&font=Montserrat&animation=fadeIn&fontAlignY=38&desc=Backend%20%2F%20Full-Stack%20Developer%20%7C%20ENTC%20%40%20PICT%20%2728%20%7C%20Security-First%20Builder&descSize=16&descColor=e6edf3&descAlignY=66" width="100%"/>
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=500&size=18&pause=1200&color=00FF9C&center=true&vCenter=true&width=700&lines=Backend+%2F+Full-Stack+Developer;Security+%26+Distributed+Systems;Building+Zero-Knowledge+%26+E2EE+Products;B.Tech+ENTC+%40+PICT+Pune+%7C+Hackathon+Track+Winner)](https://git.io/typing-svg)
+**Build for Billions Track Winner — NITK** · Institute Rank 1 Diploma (93.83%)  
 
-<a href="https://laxmangaidhankar.me"><img src="https://img.shields.io/badge/PORTFOLIO-00ff9c?style=for-the-badge&logo=vercel&logoColor=black"/></a>
-<a href="https://linkedin.com/in/laxmangaidhankar"><img src="https://img.shields.io/badge/LINKEDIN-0d1117?style=for-the-badge&logo=linkedin&logoColor=00ff9c&labelColor=0d1117"/></a>
-<a href="mailto:laxmangaidhankar44@gmail.com"><img src="https://img.shields.io/badge/EMAIL-0d1117?style=for-the-badge&logo=gmail&logoColor=00ff9c&labelColor=0d1117"/></a>
-
-</div>
-
----
-
-### `~/whoami`
-
-```bash
-$ cat laxman.json
-{
-  "role"       : "Backend / Full-Stack Developer",
-  "focus"      : ["End-to-End Encryption", "Real-Time Systems", "Distributed Systems"],
-  "education"  : "B.Tech ENTC @ PICT Pune (2028)",
-  "previously" : "Diploma in Computer Engineering | 93.83% | Institute Rank 1",
-  "community"  : "Google Student Ambassador (PING Network)",
-  "currently"  : "building WhisperShare, an E2EE file-sharing platform",
-  "open_to"    : ["Backend internships", "Full-stack roles", "Security-focused engineering"]
-}
-```
-
----
-
-### `~/projects`
-
-```text
-┌─ ENCRYPTED IN BROWSER ── DECRYPTED ONLY BY YOU ──────────────────────┐
-```
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### 📁 WhisperShare `[in development]`
-**E2EE room-based file sharing**
-
-Account-less, multi-file sharing through Room IDs and Access Keys. Files are encrypted with **AES-256-GCM** in the browser before upload, so plaintext and keys never reach the backend.
-
-`React` `Node.js` `Express` `PostgreSQL` `Redis` `AWS S3` `Web Crypto API`
-
-[Repository](https://github.com/laxmangaidhankar/WhisperShare)
-
-</td>
-<td width="50%" valign="top">
-
-#### 🔐 SafeHouse
-**Zero-knowledge secret sharing**
-
-Ephemeral rooms for sharing `.env` secrets and private chat. **ECDH (P-256)** key agreement, client-side AES-256-GCM with unique 96-bit IVs, and a 24-hour Redis TTL so secrets destroy themselves.
-
-`React` `Node.js` `Express` `MongoDB` `Redis` `Socket.IO` `JWT`
-
-[Repository](https://github.com/laxmangaidhankar/ciphervault) · [Live Demo](https://safehouse-sigma.vercel.app/)
-
-</td>
-</tr>
-</table>
-
-```text
-└──────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-### `~/security-model`
-
-```mermaid
-flowchart LR
-    subgraph CLIENT["🖥️ Browser (trusted)"]
-        direction TB
-        A[User creates or joins room] --> B[Enter Room ID + Access Key]
-        B --> C[Generate ECDH P-256 key pair]
-        C --> D[Derive shared secret]
-        D --> E[Encrypt with AES-256-GCM<br/>unique 96-bit IV]
-    end
-
-    subgraph SERVER["⚙️ Backend (zero knowledge)"]
-        direction TB
-        F[Verify access key<br/>bcrypt, cost 12] --> G[Issue JWT session cookie]
-        G --> H[Rate limiting by IP]
-        H --> I[Socket.IO real-time relay]
-    end
-
-    subgraph STORAGE["🗄️ Storage (ciphertext only)"]
-        direction TB
-        J[(Redis<br/>encrypted payloads<br/>24h TTL auto-expiry)]
-        K[(MongoDB / PostgreSQL<br/>room metadata)]
-        L[(AWS S3<br/>encrypted files)]
-    end
-
-    B -->|credentials| F
-    E -->|ciphertext only| I
-    I --> J
-    I --> K
-    I -.->|WhisperShare| L
-    J -.->|expires automatically| M[🗑️ Secrets destroyed]
-
-    classDef client fill:#0d1117,stroke:#00ff9c,color:#00ff9c;
-    classDef server fill:#0d1117,stroke:#58a6ff,color:#c9d1d9;
-    classDef store fill:#0d1117,stroke:#f0883e,color:#c9d1d9;
-    class A,B,C,D,E client;
-    class F,G,H,I server;
-    class J,K,L,M store;
-```
-
-The pattern behind my projects: **encrypt on the client, store only ciphertext, expire by default.** The server never holds a key that can read user data.
-
----
-
-### `~/tech-stack`
-
-| Layer | Tools |
-|:--|:--|
-| **Languages** | ![Python](https://img.shields.io/badge/Python-0d1117?style=flat-square&logo=python&logoColor=00ff9c) ![Java](https://img.shields.io/badge/Java-0d1117?style=flat-square&logo=openjdk&logoColor=00ff9c) ![JavaScript](https://img.shields.io/badge/JavaScript-0d1117?style=flat-square&logo=javascript&logoColor=00ff9c) ![C++](https://img.shields.io/badge/C++-0d1117?style=flat-square&logo=cplusplus&logoColor=00ff9c) ![SQL](https://img.shields.io/badge/SQL-0d1117?style=flat-square&logo=databricks&logoColor=00ff9c) |
-| **Backend** | ![Node.js](https://img.shields.io/badge/Node.js-0d1117?style=flat-square&logo=nodedotjs&logoColor=00ff9c) ![Express](https://img.shields.io/badge/Express-0d1117?style=flat-square&logo=express&logoColor=00ff9c) ![Socket.IO](https://img.shields.io/badge/Socket.IO-0d1117?style=flat-square&logo=socketdotio&logoColor=00ff9c) ![JWT](https://img.shields.io/badge/JWT-0d1117?style=flat-square&logo=jsonwebtokens&logoColor=00ff9c) |
-| **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0d1117?style=flat-square&logo=postgresql&logoColor=00ff9c) ![MongoDB](https://img.shields.io/badge/MongoDB-0d1117?style=flat-square&logo=mongodb&logoColor=00ff9c) ![Redis](https://img.shields.io/badge/Redis-0d1117?style=flat-square&logo=redis&logoColor=00ff9c) ![MySQL](https://img.shields.io/badge/MySQL-0d1117?style=flat-square&logo=mysql&logoColor=00ff9c) |
-| **Frontend** | ![React](https://img.shields.io/badge/React-0d1117?style=flat-square&logo=react&logoColor=00ff9c) ![Tailwind](https://img.shields.io/badge/Tailwind-0d1117?style=flat-square&logo=tailwindcss&logoColor=00ff9c) ![HTML5](https://img.shields.io/badge/HTML5-0d1117?style=flat-square&logo=html5&logoColor=00ff9c) ![CSS3](https://img.shields.io/badge/CSS3-0d1117?style=flat-square&logo=css3&logoColor=00ff9c) |
-| **Security** | `ECDH` `AES-GCM` `Web Crypto API` `bcrypt` `JWT sessions` `Rate limiting` |
-| **Cloud & Tools** | ![AWS](https://img.shields.io/badge/AWS_S3-0d1117?style=flat-square&logo=amazonwebservices&logoColor=00ff9c) ![Docker](https://img.shields.io/badge/Docker-0d1117?style=flat-square&logo=docker&logoColor=00ff9c) ![Git](https://img.shields.io/badge/Git-0d1117?style=flat-square&logo=git&logoColor=00ff9c) ![Postman](https://img.shields.io/badge/Postman-0d1117?style=flat-square&logo=postman&logoColor=00ff9c) |
-| **Core CS** | `DSA` `OOP` `Operating Systems` `Computer Networks` `DBMS` `Distributed Systems` `Real-Time Systems` |
-
----
-
-### `~/achievements`
-
-```diff
-+ Track Winner        | Build for Billions National Hackathon (NITK), TrashMate
-+ Top 12 of 163+      | Startup Smackdown Hackathon
-+ Top 100 of 900+     | AWS IIT Bombay ImpactX Challenge
-+ Institute Rank 1    | Diploma in Computer Engineering (93.83%) + Academic Excellence Award
-+ 500+ DSA problems   | LeetCode 150+, GeeksforGeeks, CodeChef (peak rating 1400)
-+ GFG Rank #310       | Institute level
-```
-
-<div align="center">
-
-[![LeetCode](https://img.shields.io/badge/LeetCode-150%2B_solved-0d1117?style=for-the-badge&logo=leetcode&logoColor=FFA116)](https://leetcode.com/u/LaxmanGaidhankar/)
-[![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-Rank_%23310_Institute-0d1117?style=for-the-badge&logo=geeksforgeeks&logoColor=2F8D46)](https://www.geeksforgeeks.org/profile/laxmangaidhankar?tab=activity)
-[![CodeChef](https://img.shields.io/badge/CodeChef-Peak_1400-0d1117?style=for-the-badge&logo=codechef&logoColor=white)](https://www.codechef.com/users/dev_laxman?rating=dsa-monday)
+[![GitHub](https://img.shields.io/badge/GITHUB-red?style=for-the-badge&label=ALL%20PROJECTS&labelColor=1f2428&logo=github&logoColor=white)](https://github.com/laxmangaidhankar?tab=repositories)
+[![Portfolio](https://img.shields.io/badge/VISIT-blue?style=for-the-badge&label=PORTFOLIO&labelColor=1f2428&logo=vercel&logoColor=white)](https://laxmangaidhankar.me)
+[![LinkedIn](https://img.shields.io/badge/CONNECT-blue?style=for-the-badge&label=LINKEDIN&labelColor=1f2428&logo=linkedin&logoColor=white)](https://linkedin.com/in/laxmangaidhankar)
+[![Email](https://img.shields.io/badge/MAIL_ME-red?style=for-the-badge&label=EMAIL&labelColor=1f2428&logo=gmail&logoColor=white)](mailto:laxmangaidhankar44@gmail.com)
 
 </div>
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0a1220,100:1f7a99&height=45&section=header&text=About&fontSize=22&fontColor=ffffff&font=Montserrat" width="100%"/>
 
-### `~/github-stats`
+I'm an Electronics and Telecommunication undergraduate at PICT, Pune (B.Tech 2028) and a Backend / Full-Stack Developer passionate about building secure, scalable and real-time applications. I completed my Diploma in Computer Engineering with 93.83%, securing Institute First Rank and the Academic Excellence Award.
+
+I enjoy engineering systems where security is built into the architecture, not added as an afterthought. My work focuses on backend development, database design, real-time communication and application security, with hands-on experience using JavaScript, Node.js, Express.js, React, PostgreSQL, MongoDB and Redis.
+
+I've built applications involving AES-256-GCM encryption, ECDH P-256 key exchange, HKDF key derivation, HMAC-based authorization, atomic database operations and ephemeral data storage. Through building, deploying and debugging real-world projects, I've developed a strong interest in backend architecture, distributed systems and security engineering.
+
+---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0a1220,100:1f7a99&height=45&section=header&text=Achievements&fontSize=22&fontColor=ffffff&font=Montserrat" width="100%"/>
 
 <div align="center">
 
-  <img src="https://github-stats-extended.vercel.app/api?username=laxmangaidhankar&show_icons=true&theme=github_dark&bg_color=0d1117&title_color=00ff9c&icon_color=00ff9c&text_color=c9d1d9&hide_border=true" height="165" />
+<table> <tr> <td align="center" width="50%"> <h2>🏆</h2> <strong>TRACK WINNER</strong><br/> Build for Billions National Hackathon<br/> NITK · TrashMate </td> <td align="center" width="50%"> <h2>🥇</h2> <strong>INSTITUTE RANK 1</strong><br/> Diploma in Computer Engineering<br/> 93.83% · Academic Excellence Award </td> </tr> <tr> <td align="center" width="50%"> <h2>🏅</h2> <strong>TOP 12 / 163+</strong><br/> Startup Smackdown Hackathon </td> <td align="center" width="50%"> <h2>☁️</h2> <strong>TOP 100 / 900+</strong><br/> AWS IIT Bombay ImpactX Challenge </td> </tr> <tr> <td align="center" width="50%"> <h2>🧠</h2> <strong>500+ DSA PROBLEMS</strong><br/> LeetCode · GeeksforGeeks · CodeChef </td> <td align="center" width="50%"> <h2>📈</h2> <strong>GFG INSTITUTE RANK #310</strong><br/> GeeksforGeeks Coding Profile </td> </tr> </table>
 
-  <img src="https://streak-stats.demolab.com?user=laxmangaidhankar&background=0d1117&ring=00ff9c&fire=00ff9c&currStreakLabel=00ff9c&sideLabels=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=8b949e&hide_border=true" height="165" />
+</div>
+
+
+---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0a1220,100:1f7a99&height=45&section=header&text=Flagship%20Projects&fontSize=22&fontColor=ffffff&font=Montserrat" width="100%"/>
+
+<img src="https://capsule-render.vercel.app/api?type=rounded&color=0:0a1220,50:123f57,100:1f7a99&height=120&section=header&text=01%20%2F%20WhisperShare&fontSize=46&fontColor=ffffff&font=Montserrat&animation=fadeIn" width="100%"/>
+<p align="center"><b>Client-Side Encrypted One-Time File Sharing</b> — share files without exposing plaintext to the server</p>
+
+<!-- Add screenshot at docs/whispershare.png, or remove this block -->
+
+<p align="center">
+<img width="1900" height="1060" alt="image" src="https://github.com/user-attachments/assets/3f0b3083-3bc7-459c-8bc5-5033e571882d" />
+
+</p>
+
+<p align="center">
+<a href="ADD_WHISPERSHARE_LIVE_URL"><img src="https://img.shields.io/badge/LIVE_DEMO-1f7a99?style=for-the-badge&logo=vercel&logoColor=white"/></a>
+<a href="https://github.com/laxmangaidhankar/WhisperShare"><img src="https://img.shields.io/badge/SOURCE_CODE-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+</p>
+
+WhisperShare is a full-stack, account-less file-sharing platform built around client-side encryption. Files are encrypted in the browser using AES-256-GCM, with encryption keys derived through HKDF-SHA-256, before upload. The backend stores only ciphertext and never receives the plaintext file or encryption key.
+
+Implemented claim-token authorization and atomic one-time file retrieval using PostgreSQL DELETE ... RETURNING, preventing duplicate claims under concurrent requests.
+
+Secured access credentials using HMAC-SHA-256 hashing, with 4-hour share expiry and a 25 MiB upload limit.
+
+Added strict Base64/hex validation, filename and MIME-type sanitization, parameterized SQL queries, Helmet and CORS security controls.
+
+Organized the backend using routes, controllers, services and repositories, with database migrations through node-pg-migrate.
+
+Deployed the frontend on Vercel, backend API on Render and PostgreSQL database on Supabase.
+
+
+<img src="https://capsule-render.vercel.app/api?type=rounded&color=0:0a1220,50:123f57,100:1f7a99&height=120&section=header&text=02%20%2F%20SafeHouse&fontSize=46&fontColor=ffffff&font=Montserrat&animation=fadeIn" width="100%"/>
+
+<p align="center"><b>Zero-Knowledge Secret Sharing Platform</b> — ephemeral rooms for securely sharing secrets and private messages</p>
+
+<!-- Add screenshot at docs/safehouse.png, or remove this block -->
+
+<p align="center">
+<img width="1913" height="961" alt="image" src="https://github.com/user-attachments/assets/766a5bea-6189-45f9-84e9-f34e110990ad" />
+</p>
+
+<p align="center">
+<a href="https://safehouse-sigma.vercel.app/"><img src="https://img.shields.io/badge/LIVE_DEMO-1f7a99?style=for-the-badge&logo=vercel&logoColor=white"/></a>
+<a href="https://github.com/laxmangaidhankar/ciphervault"><img src="https://img.shields.io/badge/SOURCE_CODE-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+</p>
+
+SafeHouse is a zero-knowledge secret-sharing platform that enables users to share .env secrets and private messages through temporary rooms. Real-time communication is powered by Socket.IO, while encryption happens entirely on the client side, keeping plaintext inaccessible to the backend.
+
+Engineered end-to-end encryption using ECDH (P-256) key agreement and AES-256-GCM, with unique 96-bit IVs for each message through the Web Crypto API.
+
+Designed a split data layer using Redis for encrypted payloads with automatic 24-hour TTL expiry and MongoDB for room metadata.
+
+Developed 5+ REST APIs for room creation, joining and access control.
+
+Secured room access using bcrypt-hashed access keys (cost factor 12), JWT session cookies and IP-based rate limiting.
+
+---
+
+
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0a1220,100:1f7a99&height=45&section=header&text=Tech%20Stack&fontSize=22&fontColor=ffffff&font=Montserrat" width="100%"/>
+
+💻 Languages
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=java,js,python,cpp,html,css&theme=dark" />
+</div>
+
+⚙️ Backend & Real-Time Engineering
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=nodejs,express,socketio&theme=dark" />
+</div>
+
+<div align="center">
+
+
+
+
+</div>
+
+🎨 Frontend Development
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=react,vite,tailwind,html,css&theme=dark" />
+</div>
+
+🗄️ Databases & Caching
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,mysql&theme=dark" />
+</div>
+
+
+☁️ Cloud, DevOps & Developer Tools
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=aws,docker,git,github,postman,vscode&theme=dark" />
+</div>
+
+
+---
+
+
+
+
+
+
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0a1220,100:1f7a99&height=45&section=header&text=GitHub%20Stats&fontSize=22&fontColor=ffffff&font=Montserrat" width="100%"/>
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=laxmangaidhankar&show_icons=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=1f7a99&text_color=c9d1d9" height="165"/>
+<img src="https://streak-stats.demolab.com?user=laxmangaidhankar&hide_border=true&background=0d1117&ring=1f7a99&fire=58a6ff&currStreakLabel=58a6ff&currStreakNum=c9d1d9&sideNums=c9d1d9&sideLabels=c9d1d9&dates=8b949e" height="165"/>
 
 </div>
 
@@ -165,10 +155,7 @@ The pattern behind my projects: **encrypt on the client, store only ciphertext, 
 
 <div align="center">
 
-```text
-$ echo "let's build something the server can't read"
-```
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ff9c,100:0d1117&height=100&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1f7a99,100:0a1220&height=110&section=footer" width="100%"/>
 
 </div>
