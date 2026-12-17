@@ -47,8 +47,8 @@ I've built applications involving AES-256-GCM encryption, ECDH P-256 key exchang
 </p>
 
 <p align="center">
-<a href="ADD_WHISPERSHARE_LIVE_URL"><img src="https://img.shields.io/badge/LIVE_DEMO-1f7a99?style=for-the-badge&logo=vercel&logoColor=white"/></a>
-<a href="https://github.com/laxmangaidhankar/WhisperShare"><img src="https://img.shields.io/badge/SOURCE_CODE-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+<a href="[ADD_WHISPERSHARE_LIVE_URL](https://whisper-share.vercel.app/)"><img src="https://img.shields.io/badge/LIVE_DEMO-1f7a99?style=for-the-badge&logo=vercel&logoColor=white"/></a>
+<a href="https://github.com/laxmangaidhankar/whisper-share"><img src="https://img.shields.io/badge/SOURCE_CODE-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
 </p>
 
 WhisperShare is a full-stack, account-less file-sharing platform built around client-side encryption. Files are encrypted in the browser using AES-256-GCM, with encryption keys derived through HKDF-SHA-256, before upload. The backend stores only ciphertext and never receives the plaintext file or encryption key.
