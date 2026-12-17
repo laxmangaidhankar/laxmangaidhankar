@@ -47,7 +47,7 @@ I've built applications involving AES-256-GCM encryption, ECDH P-256 key exchang
 </p>
 
 <p align="center">
-<a href="[ADD_WHISPERSHARE_LIVE_URL](https://whisper-share.vercel.app/)"><img src="https://img.shields.io/badge/LIVE_DEMO-1f7a99?style=for-the-badge&logo=vercel&logoColor=white"/></a>
+<a href="https://whisper-share.vercel.app/"><img src="https://img.shields.io/badge/LIVE_DEMO-1f7a99?style=for-the-badge&logo=vercel&logoColor=white"/></a>
 <a href="https://github.com/laxmangaidhankar/whisper-share"><img src="https://img.shields.io/badge/SOURCE_CODE-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
 </p>
 
